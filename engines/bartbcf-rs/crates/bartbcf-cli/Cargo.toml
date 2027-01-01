@@ -1,0 +1,18 @@
+[package]
+name = "bartbcf-cli"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+bartbcf-core = { path = "../bartbcf-core" }
+csv = "1.4.0"
+serde_json = "1.0.158"
+
+[[bin]]
+name = "bartbcf"
+path = "src/main.rs"
+
+[[bin]]
+name = "kernel"
+path = "../../benchmarks/kernel.rs"

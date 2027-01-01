@@ -1,0 +1,18 @@
+[workspace]
+members = ["crates/pdslasso-core", "crates/pdslasso-cli"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Md Deluair Hossen"]
+description = "Sparse high-dimensional regularized inference engine (rlasso, pdslasso, dsregress, dslogit, dspois, ivlasso, poivregress, xpoivregress, lasso2, ddml) in Pure Base Rust"
+readme = "README.md"
+keywords = ["econometrics", "lasso", "double-lasso", "causal-inference", "dml"]
+categories = ["science", "mathematics", "algorithms"]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1

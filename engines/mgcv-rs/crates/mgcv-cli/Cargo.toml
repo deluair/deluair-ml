@@ -1,0 +1,10 @@
+[package]
+name = "mgcv-cli"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+csv = "1.4.0"
+mgcv-core = { path = "../mgcv-core" }
+serde_json = { version = "1.0.158", features = ["float_roundtrip"] }

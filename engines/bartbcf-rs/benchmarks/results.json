@@ -1,0 +1,166 @@
+{
+  "date_utc": "2026-12-31",
+  "host": "macOS-27.3.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "cpu": "Apple M5 Max",
+  "logical_cpus": 18,
+  "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "rustflags": "-C target-cpu=native",
+  "cflags": "-O3 -mcpu=native -ffp-contract=off",
+  "python": "3.12.14",
+  "numpy": "2.6.0",
+  "scipy": "1.18.1",
+  "sklearn": "1.10.0",
+  "statsmodels": "0.15.0",
+  "rscript": null,
+  "sha256": {
+    "data/sipp1991_401k.csv": "d4d4a8a4a06f7ebf89b9b9b96139ef0c2ca31178be728770d6c747f8dc8f51c4",
+    "data/ff49_daily_2000_2026.csv.gz": "b49ece100f727e68ee07029f38b2f64ea13e00c22c0b0a2ea870cb7afeb3b7ca"
+  },
+  "adjustment_check_max_abs_diff": 3.191891195797325e-15,
+  "sipp": {
+    "arms": {
+      "0": {
+        "rows": 6233,
+        "total": 67241881,
+        "mean": 10788.044440879192,
+        "median": 145.0
+      },
+      "1": {
+        "rows": 3682,
+        "total": 111739087,
+        "mean": 30347.38919065725,
+        "median": 9122.5
+      }
+    },
+    "unadjusted": 19559.344749778058,
+    "adjustment": {
+      "bootstrap": null,
+      "coefficient": 5896.19842116239,
+      "crv1_to_crv3": null,
+      "hac": null,
+      "hc0_to_hc3": [
+        1523.1880198993058,
+        1524.0336589590179,
+        1526.4772015329013,
+        1529.7877600791978
+      ],
+      "rank": 11,
+      "rows": 9915
+    },
+    "exact_ols": 5896.198421162393,
+    "abs_diff_exact_ols": 2.7284841053187847e-12,
+    "abs_diff_statsmodels_ols": 2.582964953035116e-10,
+    "max_abs_diff_statsmodels_hc": 1.0231815394945443e-11,
+    "max_abs_diff_propensity_extrema": 8.326672684688674e-17,
+    "bcf_command": [
+      "target/release/bartbcf",
+      "bcf",
+      "--input",
+      "data/sipp1991_401k.csv",
+      "--columns",
+      "net_tfa,e401,age,inc,educ,fsize,marr,twoearn,db,pira,hown",
+      "--estimate-propensity",
+      "--standardize",
+      "--summary",
+      "--chains",
+      "4",
+      "--burn",
+      "200",
+      "--draws",
+      "400",
+      "--seed",
+      "1"
+    ],
+    "bcf": {
+      "approximate": false,
+      "ate": 8401.734490871479,
+      "diagnostics": {
+        "ess": 642.5491209342234,
+        "mcse": 46.618850761839184,
+        "split_rhat": 1.0015471142922094
+      },
+      "lower95": 6063.44850638474,
+      "propensity_max": 0.9757343940489805,
+      "propensity_min": 0.09675699807720646,
+      "rows": 9915,
+      "upper95": 10657.498031366904
+    }
+  },
+  "root": {
+    "kernel": "unit-weight Gaussian root scores, 16 lag features, 8 forward daily responses",
+    "dataset": "ff49_daily_2000_2026.csv.gz",
+    "rows": 329525,
+    "features": 16,
+    "horizons": 8,
+    "cuts": 32,
+    "precision": 16,
+    "min_leaf": 5,
+    "targets": "daily value-weighted industry returns in basis points divided by 256",
+    "warmups": 1,
+    "runs": 9,
+    "threads": 1,
+    "general_scan_bitwise_checked": true,
+    "scores": 4096,
+    "finite": 4096,
+    "sha256_input": "3760be4a1beb840c2907ab7502d4e6b7d1b6a1b9f2607c537b0f0ca841de6e92",
+    "sha256_float64_le": {
+      "rust": "91a571f31754fe739c86e66cebdcde74643f2ceb18c5f2ea2bb43a2db0f671b9",
+      "clang": "91a571f31754fe739c86e66cebdcde74643f2ceb18c5f2ea2bb43a2db0f671b9",
+      "python": "91a571f31754fe739c86e66cebdcde74643f2ceb18c5f2ea2bb43a2db0f671b9"
+    },
+    "max_abs_diff_vs_rust": {
+      "rust": 0.0,
+      "clang": 0.0,
+      "python": 0.0
+    },
+    "batch_ns": {
+      "rust": [
+        4644042,
+        4655000,
+        4622000,
+        4652542,
+        4610916,
+        4615417,
+        4621833,
+        4679792,
+        4632750
+      ],
+      "clang": [
+        4741000,
+        4663000,
+        4664000,
+        4622000,
+        4644000,
+        4645000,
+        4644000,
+        4647000,
+        4642000
+      ],
+      "python": [
+        72810583,
+        72788833,
+        72836083,
+        72872208,
+        72756459,
+        72748042,
+        73428541,
+        72990375,
+        72823458
+      ]
+    },
+    "median_ms": {
+      "rust": 4.63275,
+      "clang": 4.645,
+      "python": 72.823458
+    },
+    "rust_speedup_over": {
+      "rust": 1.0,
+      "clang": 1.0026442177972046,
+      "python": 15.719272138578598
+    }
+  },
+  "physical_cpus": 18,
+  "memory_bytes": 38654705664
+}

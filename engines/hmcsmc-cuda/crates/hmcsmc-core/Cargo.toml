@@ -1,0 +1,16 @@
+[package]
+name = "hmcsmc-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Pure Rust reverse-mode autodiff Bayesian inference engine: multi-chain Dynamic NUTS, ChEES-HMC, Herbst-Schorfheide Tempered SMC, Stochastic ADVI, Pathfinder, and Split-Rhat/ESS/PSIS-LOO diagnostics"
+
+[dependencies]
+csv = "1.4"
+flate2 = "1"
+serde_json = { version = "1", features = ["float_roundtrip"] }
+nalgebra = { version = "0.34", default-features = false, features = ["std"] }
+
+[dev-dependencies]

@@ -1,0 +1,12 @@
+[package]
+name = "causalforest-core"
+version.workspace = true
+edition.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Zero-dependency Pure std Rust engine for Generalized Random Forests, ranger forests, Stata 19 cate, GATES/BLP/CLAN/RATE, exact depth-k policy trees, and Arrow IPC/Parquet/CSV I/O"
+
+[dependencies]

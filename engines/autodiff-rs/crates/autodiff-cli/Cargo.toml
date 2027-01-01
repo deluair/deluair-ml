@@ -1,0 +1,25 @@
+[package]
+name = "autodiff-cli"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/deluair/autodiff-rs"
+default-run = "autodiff"
+[dependencies]
+autodiff-core = { path = "../autodiff-core" }
+
+[[bin]]
+name = "autodiff"
+path = "src/main.rs"
+
+[dependencies.csv]
+version = "1.4"
+[dependencies.flate2]
+version = "1"
+[dependencies.serde_json]
+version = "1"
+features = ["float_roundtrip"]
+[dependencies.nalgebra]
+version = "0.34"
+default-features = false
+features = ["std"]

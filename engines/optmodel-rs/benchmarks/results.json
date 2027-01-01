@@ -1,0 +1,278 @@
+{
+  "measured_utc": "2026-12-31T05:54:18.283927+00:00",
+  "host": "macOS-27.3.1-arm64-arm-64bit",
+  "hardware": {
+    "cpu": "Apple M5 Max",
+    "physical_cores": 18,
+    "ram_bytes": 38654705664
+  },
+  "versions": {
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+    "python": "3.12.14",
+    "numpy": "2.6.0",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "Rscript": "absent from PATH"
+  },
+  "flags": {
+    "rust": "-C target-cpu=native",
+    "clang": "-O3 -mcpu=native"
+  },
+  "kernel": "daily capped diagonal QP",
+  "budget": 1.0,
+  "cap": 0.04,
+  "inverse_curvature": 1.0,
+  "warmups": 2,
+  "runs": 9,
+  "absolute_tolerance": 1e-10,
+  "data": {
+    "file": "data/ff49_daily_2000_2026.csv.gz",
+    "gzip_sha256": "b49ece100f727e68ee07029f38b2f64ea13e00c22c0b0a2ea870cb7afeb3b7ca",
+    "csv_sha256": "b33bf9a4eca813beae2462d85c132370d05588fb1cd495fec8c0e0e8a5021951",
+    "rows": 6748,
+    "industries": 49,
+    "observations": 330652,
+    "first_date": 20000103,
+    "last_date": 20261030
+  },
+  "positions": {
+    "zero": 10747,
+    "capped": 12160,
+    "interior": 307745,
+    "unconstrained_days": 1207,
+    "max_abs_error": 1.734723475976807e-17
+  },
+  "tracking": {
+    "target": "Banks",
+    "factors": [
+      "Insur",
+      "Fin"
+    ],
+    "coefficients": [
+      -5.137297847630982e-05,
+      0.4377435663227681,
+      0.5849606238350433
+    ],
+    "rmse": 0.008159971250120643,
+    "max_leverage": 0.022715566815919765,
+    "rank": 3,
+    "standard_errors": {
+      "hc0": {
+        "se": [
+          9.77940288126328e-05,
+          0.02742700726269249,
+          0.01792482937095463
+        ],
+        "max_abs_error": 8.326672684688674e-17
+      },
+      "hc1": {
+        "se": [
+          9.78157745110403e-05,
+          0.02743310599321208,
+          0.017928815176000576
+        ],
+        "max_abs_error": 6.938893903907228e-17
+      },
+      "hc2": {
+        "se": [
+          9.788528768875009e-05,
+          0.02757126268822365,
+          0.017978085226996086
+        ],
+        "max_abs_error": 9.367506770274758e-17
+      },
+      "hc3": {
+        "se": [
+          9.797715697657402e-05,
+          0.027717364481884568,
+          0.01803175937867473
+        ],
+        "max_abs_error": 1.0755285551056204e-16
+      },
+      "hac:5": {
+        "se": [
+          9.82310317381359e-05,
+          0.030848168766301753,
+          0.022374432803759635
+        ],
+        "max_abs_error": 3.3306690738754696e-16
+      },
+      "crv1:4": {
+        "se": [
+          9.378927645429599e-05,
+          0.07461590108955862,
+          0.07327778746391155
+        ],
+        "max_abs_error": 3.7470027081099033e-16
+      },
+      "crv2:4": {
+        "se": [
+          9.417924202922631e-05,
+          0.07904412988196693,
+          0.07691923194494842
+        ],
+        "max_abs_error": 3.191891195797325e-16
+      },
+      "crv3:4": {
+        "se": [
+          9.641975913611622e-05,
+          0.08541845225780267,
+          0.08238713543952988
+        ],
+        "max_abs_error": 4.163336342344337e-16
+      }
+    },
+    "pairs_99_seed_42": [
+      9.666874234247485e-05,
+      0.025834840583439517,
+      0.016619099637828386
+    ]
+  },
+  "engines": {
+    "Rust (1)": {
+      "samples_ns": [
+        476833,
+        477000,
+        483917,
+        455959,
+        451083,
+        474833,
+        434625,
+        442333,
+        440208
+      ],
+      "median_ms": 0.455959,
+      "weighted_checksum": 3399.860653587019,
+      "max_abs_errors": {
+        "multiplier": 0.0,
+        "allocation": 0.0,
+        "checksum": 0.0,
+        "budget": 4.440892098500626e-16,
+        "stationarity": 0.0
+      },
+      "rust_reference": "Rust (1)",
+      "speedup_vs": 1.0
+    },
+    "Clang (1)": {
+      "samples_ns": [
+        619000,
+        640000,
+        625000,
+        625000,
+        635000,
+        624000,
+        623000,
+        625000,
+        635000
+      ],
+      "median_ms": 0.625,
+      "weighted_checksum": 3399.860653587019,
+      "max_abs_errors": {
+        "multiplier": 0.0,
+        "allocation": 0.0,
+        "checksum": 0.0,
+        "budget": 4.440892098500626e-16,
+        "stationarity": 0.0
+      },
+      "rust_reference": "Rust (1)",
+      "speedup_vs": 1.3707372812029153
+    },
+    "Rust (6)": {
+      "samples_ns": [
+        155250,
+        227000,
+        218916,
+        215584,
+        204917,
+        202292,
+        213666,
+        445334,
+        217083
+      ],
+      "median_ms": 0.215584,
+      "weighted_checksum": 3399.860653587019,
+      "max_abs_errors": {
+        "multiplier": 0.0,
+        "allocation": 0.0,
+        "checksum": 0.0,
+        "budget": 4.440892098500626e-16,
+        "stationarity": 0.0
+      },
+      "rust_reference": "Rust (6)",
+      "speedup_vs": 1.0
+    },
+    "Clang (6)": {
+      "samples_ns": [
+        184000,
+        265000,
+        242000,
+        258000,
+        262000,
+        251000,
+        254000,
+        246000,
+        247000
+      ],
+      "median_ms": 0.251,
+      "weighted_checksum": 3399.860653587019,
+      "max_abs_errors": {
+        "multiplier": 0.0,
+        "allocation": 0.0,
+        "checksum": 0.0,
+        "budget": 4.440892098500626e-16,
+        "stationarity": 0.0
+      },
+      "rust_reference": "Rust (6)",
+      "speedup_vs": 1.164279352827668
+    },
+    "NumPy": {
+      "samples_ns": [
+        3736625,
+        3782958,
+        3747375,
+        3721458,
+        3726917,
+        3814291,
+        3771000,
+        3870833,
+        3704375
+      ],
+      "median_ms": 3.747375,
+      "weighted_checksum": 3399.860653587019,
+      "max_abs_errors": {
+        "multiplier": 1.3877787807814457e-17,
+        "allocation": 1.3877787807814457e-17,
+        "checksum": 0.0,
+        "budget": 4.440892098500626e-16,
+        "stationarity": 0.0
+      },
+      "rust_reference": "Rust (6)",
+      "speedup_vs": 17.382435616743358
+    },
+    "SciPy Brent": {
+      "samples_ns": [
+        75334000,
+        74667666,
+        74902750,
+        74769209,
+        74437833,
+        73224958,
+        70604834,
+        70567375,
+        70180500
+      ],
+      "median_ms": 74.437833,
+      "weighted_checksum": 3399.860653587019,
+      "max_abs_errors": {
+        "multiplier": 3.469446951953614e-17,
+        "allocation": 3.469446951953614e-17,
+        "checksum": 0.0,
+        "budget": 1.5543122344752192e-15,
+        "stationarity": 0.0
+      },
+      "rust_reference": "Rust (6)",
+      "speedup_vs": 345.28458976547427
+    }
+  }
+}

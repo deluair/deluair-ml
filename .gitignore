@@ -1,0 +1,10 @@
+target/
+**/target/
+__pycache__/
+**/__pycache__/
+.venv/
+**/.venv/
+.DS_Store
+**/.DS_Store
+*.pyc
+build/*.o

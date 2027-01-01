@@ -1,0 +1,7 @@
+[package]
+name = "sparsesolve-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Sparse direct factorizations and mixed-precision refinement"
+repository = "https://github.com/deluair/sparsesolve-rs"

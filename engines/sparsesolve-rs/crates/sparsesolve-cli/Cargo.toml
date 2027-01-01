@@ -1,0 +1,12 @@
+[package]
+name = "sparsesolve-cli"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+default-run = "sparsesolve"
+
+[dependencies]
+sparsesolve-core = { path = "../sparsesolve-core" }
+csv = "1.4"
+serde_json = { version = "1", features = ["float_roundtrip"] }
+nalgebra = { version = "0.34", default-features = false, features = ["std"] }

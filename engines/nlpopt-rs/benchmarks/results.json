@@ -1,0 +1,423 @@
+{
+  "utc": "2026-12-31T06:54:45.055770+00:00",
+  "host": "macOS-27.3.1-arm64-arm-64bit",
+  "cpu": "Apple M5 Max",
+  "physical_cores": 18,
+  "memory_bytes": 38654705664,
+  "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "rustflags": "-C target-cpu=native",
+  "cflags": "-O3 -mcpu=native -ffp-contract=off",
+  "python": "3.12.14",
+  "numpy": "2.6.0",
+  "scipy": "1.18.1",
+  "statsmodels": "0.15.0",
+  "pandas": "3.1.2",
+  "rscript": null,
+  "threads": 1,
+  "data": {
+    "path": "data/ff49.csv",
+    "sha256": "3084c5fdceeb16c0f46186f32bcf0da7a391e52ccd288bf0f3620421e126ead3",
+    "rows": 6748,
+    "columns": 50,
+    "first": 20000103,
+    "last": 20261030
+  },
+  "kernel": "First log-variance Newton-CG step per year and industry, radius 100, atol 1e-12",
+  "windows": 1323,
+  "coordinates": 330652,
+  "kernel_input_sha256": "3de201a784a97b8e26b24cd1393dc885ba6459235d44148e825a58904168d183",
+  "runs": 9,
+  "warmup": 2,
+  "measurements": {
+    "rust": {
+      "samples_ms": [
+        15.413833,
+        15.447791,
+        15.431375000000001,
+        15.434375,
+        15.443792,
+        15.3855,
+        15.438167,
+        15.4215,
+        15.443709
+      ],
+      "median_ms": 15.434375,
+      "sum": -89744.54510954094,
+      "sum_abs_diff": 0.0,
+      "max_abs_diff": 0.0,
+      "max_abs_vs_banded": 1.2445600106048005e-13,
+      "max_residual_l2": 9.982160215473872e-13,
+      "max_step_l2": 11.131447764003948,
+      "sha256_f64le": "6c3d9cb0e8d7cdb1015722c3d2733e4917b644e7871cabe9a9583086f3cb9f12",
+      "rust_speedup": 1.0
+    },
+    "clang": {
+      "samples_ms": [
+        15.75100002810359,
+        15.722000040113926,
+        15.706000034697354,
+        15.718000009655952,
+        15.756000066176057,
+        15.755999949760735,
+        15.722000040113926,
+        15.757999964989722,
+        15.738000045530498
+      ],
+      "median_ms": 15.738000045530498,
+      "sum": -89744.54510954094,
+      "sum_abs_diff": 0.0,
+      "max_abs_diff": 0.0,
+      "max_abs_vs_banded": 1.2445600106048005e-13,
+      "max_residual_l2": 9.982160215473872e-13,
+      "max_step_l2": 11.131447764003948,
+      "sha256_f64le": "6c3d9cb0e8d7cdb1015722c3d2733e4917b644e7871cabe9a9583086f3cb9f12",
+      "rust_speedup": 1.01967200133018
+    },
+    "numpy": {
+      "samples_ms": [
+        214.111458,
+        215.044917,
+        213.658375,
+        212.555083,
+        212.456917,
+        213.62275,
+        213.689459,
+        213.818416,
+        216.21375
+      ],
+      "median_ms": 213.689459,
+      "sum": -89744.54510954094,
+      "sum_abs_diff": 0.0,
+      "max_abs_diff": 1.0880185641326534e-13,
+      "max_abs_vs_banded": 1.4066525722000733e-13,
+      "max_residual_l2": 1.0009737167190269e-12,
+      "max_step_l2": 11.13144776400395,
+      "sha256_f64le": "832f3f5495dfedf4d4ad578f009ac0f4eb84c9f831e1138203027207ad5b8093",
+      "rust_speedup": 13.845034800566918
+    },
+    "scipy": {
+      "samples_ms": [
+        365.183916,
+        363.772333,
+        364.520542,
+        366.671084,
+        357.08125,
+        353.202916,
+        354.039167,
+        354.271125,
+        350.413959
+      ],
+      "median_ms": 357.08125,
+      "sum": -89744.54510954094,
+      "sum_abs_diff": 0.0,
+      "max_abs_diff": 1.156852391659413e-13,
+      "max_abs_vs_banded": 1.3811174426336947e-13,
+      "max_residual_l2": 1.0037907237757752e-12,
+      "max_step_l2": 11.131447764003948,
+      "sha256_f64le": "bc3fc0631c62b121caee18b3d5aeb2d029578fd8408ad6df35dcb872377313f8",
+      "rust_speedup": 23.13545252075319
+    }
+  },
+  "rosenbrock": {
+    "ip": {
+      "x": [
+        0.7864151541672586,
+        0.6176983125215503
+      ],
+      "iterations": 15,
+      "residual": 5.00111892296294e-13,
+      "scipy_method": "SLSQP",
+      "scipy_x": [
+        0.7864151541698263,
+        0.617698312521613
+      ],
+      "max_abs_diff": 2.567723811353062e-12
+    },
+    "slsqp": {
+      "x": [
+        0.7864151541684278,
+        0.6176983125233935
+      ],
+      "iterations": 16,
+      "residual": 3.5887959271008185e-14,
+      "scipy_method": "SLSQP",
+      "scipy_x": [
+        0.7864151541698263,
+        0.617698312521613
+      ],
+      "max_abs_diff": 1.7804646645913635e-12
+    },
+    "trust": {
+      "x": [
+        0.9999999999999981,
+        0.9999999999999937
+      ],
+      "iterations": 32,
+      "residual": 1.0176304243714167e-12,
+      "scipy_method": "trust-ncg",
+      "scipy_x": [
+        0.9999999999999907,
+        0.9999999999999813
+      ],
+      "max_abs_diff": 1.2323475573339238e-14
+    },
+    "lbfgsb": {
+      "x": [
+        0.8,
+        0.6400000000000001
+      ],
+      "iterations": 14,
+      "residual": 0.0,
+      "scipy_method": "L-BFGS-B",
+      "scipy_x": [
+        0.8,
+        0.6400000000000001
+      ],
+      "max_abs_diff": 0.0
+    }
+  },
+  "regression": {
+    "fits": {
+      "trust": {
+        "clusters": null,
+        "coefficients": [
+          -3.8868440242012626e-05,
+          0.3861873197225546,
+          0.49946231270054503,
+          0.19052474360201213,
+          -0.05774268849968189
+        ],
+        "condition_retained": 143.96332904770713,
+        "dropped": 0,
+        "iterations": 1,
+        "method": "TrustRegion",
+        "rank": 5,
+        "response": "Banks",
+        "rmse": 0.00784189026872722,
+        "rows": 6748,
+        "se_method": "none",
+        "solver_residual": 2.220446049250313e-16,
+        "standard_errors": null,
+        "status": "Converged",
+        "terms": [
+          "(intercept)",
+          "Insur",
+          "Fin",
+          "RlEst",
+          "Util"
+        ],
+        "max_abs_diff": 3.3306690738754696e-16
+      },
+      "slsqp": {
+        "clusters": null,
+        "coefficients": [
+          0.3205553244093104,
+          0.5036587545261825,
+          0.1757859210645073,
+          4.1841836984007826e-18
+        ],
+        "condition_retained": 4.075796639181403,
+        "dropped": 0,
+        "iterations": 10,
+        "method": "Slsqp",
+        "rank": 4,
+        "response": "Banks",
+        "rmse": 0.007886957348409752,
+        "rows": 6748,
+        "se_method": "none",
+        "solver_residual": 5.698566618583811e-13,
+        "standard_errors": null,
+        "status": "Converged",
+        "terms": [
+          "Insur",
+          "Fin",
+          "RlEst",
+          "Util"
+        ],
+        "max_abs_diff": 3.5614289295438084e-12
+      },
+      "ip": {
+        "clusters": null,
+        "coefficients": [
+          0.32055532436756257,
+          0.503658754523528,
+          0.17578592106487076,
+          4.4038730370069556e-11
+        ],
+        "condition_retained": 4.075796639181403,
+        "dropped": 0,
+        "iterations": 9,
+        "method": "InteriorPoint",
+        "rank": 4,
+        "response": "Banks",
+        "rmse": 0.007886957348461598,
+        "rows": 6748,
+        "se_method": "none",
+        "solver_residual": 5.101425348017404e-13,
+        "standard_errors": null,
+        "status": "Converged",
+        "terms": [
+          "Insur",
+          "Fin",
+          "RlEst",
+          "Util"
+        ],
+        "max_abs_diff": 4.4038730370069556e-11
+      },
+      "lbfgsb": {
+        "clusters": null,
+        "coefficients": [
+          0.36354318998950597,
+          0.4982623937586927,
+          0.18407741327955435,
+          0.0
+        ],
+        "condition_retained": 4.075796639181403,
+        "dropped": 0,
+        "iterations": 15,
+        "method": "Lbfgsb",
+        "rank": 4,
+        "response": "Banks",
+        "rmse": 0.007859845638259847,
+        "rows": 6748,
+        "se_method": "none",
+        "solver_residual": 6.984564402540139e-12,
+        "standard_errors": null,
+        "status": "Converged",
+        "terms": [
+          "Insur",
+          "Fin",
+          "RlEst",
+          "Util"
+        ],
+        "max_abs_diff": 3.9578534893891515e-11
+      }
+    },
+    "standard_errors": {
+      "hc0": {
+        "se": [
+          9.422240575157875e-05,
+          0.02632944218584743,
+          0.018365725253061783,
+          0.018557835194211187,
+          0.02071734854961696
+        ],
+        "max_abs_diff": 4.163336342344337e-17
+      },
+      "hc1": {
+        "se": [
+          9.425733269267217e-05,
+          0.026339202145476057,
+          0.018372533173098792,
+          0.018564714326743195,
+          0.020725028183846552
+        ],
+        "max_abs_diff": 3.8163916471489756e-17
+      },
+      "hc2": {
+        "se": [
+          9.435024632839041e-05,
+          0.026496084667006738,
+          0.018445494020127177,
+          0.01870971842886342,
+          0.02087573176795036
+        ],
+        "max_abs_diff": 3.469446951953614e-17
+      },
+      "hc3": {
+        "se": [
+          9.447903425727146e-05,
+          0.026666289986410612,
+          0.01852640114207483,
+          0.01886514153969346,
+          0.02103771310746264
+        ],
+        "max_abs_diff": 2.7755575615628914e-17
+      },
+      "hac:5": {
+        "se": [
+          9.548947498871217e-05,
+          0.02800984676719262,
+          0.02242339172646201,
+          0.0182351550956176,
+          0.026240833714328275
+        ],
+        "max_abs_diff": 1.3183898417423734e-16
+      },
+      "crv1:date:4": {
+        "se": [
+          9.414563275703136e-05,
+          0.0574548575727849,
+          0.06409367972579554,
+          0.02682741687845493,
+          0.05189309414348934
+        ],
+        "max_abs_diff": 2.0816681711721685e-16
+      },
+      "crv2:date:4": {
+        "se": [
+          9.453533676222447e-05,
+          0.06073318565343163,
+          0.06806850693120924,
+          0.02837165654560774,
+          0.054223828127684046
+        ],
+        "max_abs_diff": 5.551115123125783e-17
+      },
+      "crv3:date:4": {
+        "se": [
+          9.500605437634325e-05,
+          0.06431419138758915,
+          0.0724429731297509,
+          0.03013350754306433,
+          0.056723760637743495
+        ],
+        "max_abs_diff": 1.1796119636642288e-15
+      },
+      "bootstrap:199": {
+        "se": [
+          9.553195740445422e-05,
+          0.028215260278705717,
+          0.01828690393441066,
+          0.01960745642691331,
+          0.022446633521472758
+        ],
+        "seed": 0,
+        "check": "reproducibility only"
+      }
+    },
+    "rank_deficient_json": {
+      "clusters": null,
+      "coefficients": [
+        9.28530462689282e-06,
+        0.4233972061442415,
+        0.42339720614424126
+      ],
+      "condition_retained": 37.584820065284845,
+      "dropped": 3,
+      "iterations": 1,
+      "method": "TrustRegion",
+      "rank": 2,
+      "response": "Banks",
+      "rmse": 0.00905685497602769,
+      "rows": 6745,
+      "se_method": "none",
+      "solver_residual": 2.220446049250313e-16,
+      "standard_errors": null,
+      "status": "Converged",
+      "terms": [
+        "(intercept)",
+        "Fin",
+        "alias"
+      ],
+      "max_abs_diff": 6.661338147750939e-16
+    }
+  },
+  "nonlinear": {
+    "paths": 1323,
+    "max_gradient": 9.976908188491507e-12,
+    "min_iterations": 9,
+    "max_iterations": 13
+  }
+}

@@ -1,0 +1,14 @@
+[workspace]
+members = ["crates/odesde-core","crates/odesde-cli"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/deluair/odesde-rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1

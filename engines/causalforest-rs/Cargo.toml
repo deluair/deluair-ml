@@ -1,0 +1,17 @@
+[workspace]
+members = ["crates/causalforest-core", "crates/causalforest-cli"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Md Deluair Hossen"]
+readme = "README.md"
+keywords = ["causal-forest", "econometrics", "heterogeneous-treatment-effects", "random-forest", "policy-tree"]
+categories = ["science", "mathematics", "algorithms"]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1

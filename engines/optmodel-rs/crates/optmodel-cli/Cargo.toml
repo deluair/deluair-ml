@@ -1,0 +1,12 @@
+[package]
+default-run = "optmodel-cli"
+name = "optmodel-cli"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/deluair/optmodel-rs"
+description = "Sparse algebraic optimization and hybrid solvers for Rust"
+
+[dependencies]
+optmodel-core = { path = "../optmodel-core" }
+serde_json = "1"

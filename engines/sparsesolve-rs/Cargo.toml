@@ -1,0 +1,8 @@
+[workspace]
+members = ["crates/sparsesolve-core", "crates/sparsesolve-cli"]
+resolver = "2"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1

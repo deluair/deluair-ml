@@ -1,0 +1,13 @@
+[package]
+name = "conicopt-cli"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+serde_json = "1"
+conicopt-core = { path = "../conicopt-core" }
+
+[[bin]]
+name = "conicopt"
+path = "src/main.rs"

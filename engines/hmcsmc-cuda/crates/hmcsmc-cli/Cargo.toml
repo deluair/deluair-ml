@@ -1,0 +1,18 @@
+[package]
+name = "hmcsmc-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "CLI runner for hmcsmc-core Bayesian inference (NUTS, ChEES-HMC, Tempered SMC, ADVI, Pathfinder, PSIS-LOO)"
+
+[[bin]]
+name = "hmcsmc"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = "1"
+hmcsmc-core = { path = "../hmcsmc-core" }
+
+[dev-dependencies]

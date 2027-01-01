@@ -1,0 +1,17 @@
+[package]
+name = "optmodel-core"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/deluair/optmodel-rs"
+description = "Sparse algebraic optimization and hybrid solvers for Rust"
+
+[dependencies]
+highs = "2.4"
+clarabel = "0.11"
+csv = "1.4"
+flate2 = "1"
+serde_json = { version = "1", features = ["float_roundtrip"] }
+nalgebra = { version = "0.34", default-features = false, features = ["std"] }
+rand = "0.9"
+wide = "0.7"

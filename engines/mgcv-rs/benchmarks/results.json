@@ -1,0 +1,328 @@
+{
+  "measured_utc": "2026-12-31T05:41:03.320641+00:00",
+  "host": {
+    "cpu": "Apple M5 Max",
+    "os": "macOS-27.3.1-arm64-arm-64bit",
+    "arch": "arm64",
+    "logical_cpus": 18,
+    "memory_bytes": 38654705664
+  },
+  "versions": {
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "cargo": "cargo 1.98.1 (797e8a9bc 2026-08-05)",
+    "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+    "python": "3.12.14",
+    "numpy": "2.6.0",
+    "scipy": "1.18.1",
+    "sklearn": "1.10.0",
+    "statsmodels": "0.15.0",
+    "R": null
+  },
+  "data": {
+    "path": "data/ff49.csv",
+    "sha256": "3084c5fdceeb16c0f46186f32bcf0da7a391e52ccd288bf0f3620421e126ead3",
+    "rows": 6748,
+    "columns": 50,
+    "first": 20000103,
+    "last": 20261030,
+    "vintage": "CRSP 202610"
+  },
+  "empirical": [
+    {
+      "industry": "Banks",
+      "mean_daily_return": 0.00043955245998814464,
+      "slope": 0.8468392575630899,
+      "hac5_se": 0.019725514788951872,
+      "reml_edf": 8.143175583716463,
+      "reml_lambda": 5.5316845050164335e-05
+    },
+    {
+      "industry": "Insur",
+      "mean_daily_return": 0.0004434943687018375,
+      "slope": 0.598246676536994,
+      "hac5_se": 0.019328806918597324,
+      "reml_edf": 7.161985333309493,
+      "reml_lambda": 0.0001492410046042188
+    },
+    {
+      "industry": "Oil",
+      "mean_daily_return": 0.0005299792531120332,
+      "slope": 0.5212111687949521,
+      "hac5_se": 0.02823291698641639,
+      "reml_edf": 7.733446909777568,
+      "reml_lambda": 8.483156560563487e-05
+    }
+  ],
+  "method": {
+    "kernel": "first Bernoulli PIRLS lower X'WX and X's, eta=0, w=0.25, s=I(next return>0)-0.5",
+    "predictor": "pooled same-day return midrank rescaled to [0,1], open uniform cubic B-splines",
+    "layout": "date major, then source industry order; four active f64 values per row, weights, scores, uint64 offsets",
+    "checksum": "SHA-256 of little-endian f64, row-major lower triangle in square matrix with zero upper, then score",
+    "oracle": "math.fsum per active column and pair",
+    "absolute_tolerance": 1e-10,
+    "rust_profile": "release opt-level=3 fat LTO codegen-units=1",
+    "rustflags": "-C target-cpu=native",
+    "block_rows": 8192,
+    "blas_threads_requested": 1,
+    "warmups": 2,
+    "runs": 9
+  },
+  "workloads": [
+    {
+      "rows": 330603,
+      "columns": 32,
+      "positive": 172973,
+      "fixed_lambda": 0.010000000000000005,
+      "edf": 18.653368216263996,
+      "max_abs_penalized_score": 7.210232411125617e-12,
+      "results": {
+        "rust": {
+          "label": "Rust cubic spans",
+          "runs_ns": [
+            717291,
+            719875,
+            724542,
+            690875,
+            662834,
+            662583,
+            663208,
+            662917,
+            662875
+          ],
+          "median_ms": 0.663208,
+          "sha256": "b004d21fb08b0948ea4be97309555b03e20b9cef90a638877cfbd1990440b11c",
+          "max_abs_error": 2.2737367544323206e-12,
+          "rust_speedup": 1.0,
+          "max_abs_diff_vs_rust": 0.0
+        },
+        "clang": {
+          "label": "Clang cubic spans",
+          "runs_ns": [
+            921125,
+            922834,
+            918333,
+            914708,
+            920875,
+            912958,
+            878708,
+            817584,
+            815834
+          ],
+          "median_ms": 0.914708,
+          "sha256": "b004d21fb08b0948ea4be97309555b03e20b9cef90a638877cfbd1990440b11c",
+          "max_abs_error": 2.2737367544323206e-12,
+          "rust_speedup": 1.379217379766227,
+          "max_abs_diff_vs_rust": 0.0
+        },
+        "numpy": {
+          "label": "NumPy dense matmul",
+          "runs_ns": [
+            6035292,
+            5712916,
+            5409709,
+            5029083,
+            5059209,
+            5127375,
+            5166417,
+            5245208,
+            5162042
+          ],
+          "median_ms": 5.166417,
+          "sha256": "e12d279c0f8bade41305c2ace69b1040c35047fb3d254350b507094b1ae1d36a",
+          "max_abs_error": 4.774847184307873e-12,
+          "rust_speedup": 7.79004022870653,
+          "max_abs_diff_vs_rust": 4.092726157978177e-12
+        },
+        "dsyrk": {
+          "label": "SciPy dense DSYRK",
+          "runs_ns": [
+            4831083,
+            4663167,
+            4707250,
+            4720417,
+            4783000,
+            4804875,
+            4796875,
+            4812916,
+            4831333
+          ],
+          "median_ms": 4.796875,
+          "sha256": "e12d279c0f8bade41305c2ace69b1040c35047fb3d254350b507094b1ae1d36a",
+          "max_abs_error": 4.774847184307873e-12,
+          "rust_speedup": 7.232836455531296,
+          "max_abs_diff_vs_rust": 4.092726157978177e-12
+        },
+        "scipy": {
+          "label": "SciPy sparse CSR",
+          "runs_ns": [
+            11348292,
+            11465667,
+            11318542,
+            11251125,
+            11198708,
+            11178708,
+            11262167,
+            11228667,
+            11211958
+          ],
+          "median_ms": 11.251125,
+          "sha256": "2d8006198efb551393abb3e4672751b755cf31c0611c3598121666ad9312efd2",
+          "max_abs_error": 4.774847184307873e-12,
+          "rust_speedup": 16.964700365496192,
+          "max_abs_diff_vs_rust": 4.092726157978177e-12
+        },
+        "bincount": {
+          "label": "NumPy cubic spans",
+          "runs_ns": [
+            9005750,
+            9032875,
+            9050542,
+            9023625,
+            9004333,
+            9056666,
+            9001959,
+            8986708,
+            9033292
+          ],
+          "median_ms": 9.023625,
+          "sha256": "2dc662b5d9d45436aa00d6d5068242491a230eef94cc711ad657dd1de98fb6ea",
+          "max_abs_error": 2.5011104298755527e-12,
+          "rust_speedup": 13.606025560608435,
+          "max_abs_diff_vs_rust": 6.821210263296962e-13
+        }
+      },
+      "max_pairwise_abs_diff": 4.092726157978177e-12,
+      "oracle_sha256": "05f7049d3e4ede548e79c2bae6315a93382494a862e970d3d18f6e43ed116a4a",
+      "fixture_sha256": "5e94654ecdf0a6906ae5de61703b7ab850df088ad5db86f94326310733a5a987",
+      "c_flags": "-O3 -mcpu=native -std=c11"
+    },
+    {
+      "rows": 330603,
+      "columns": 64,
+      "positive": 172973,
+      "fixed_lambda": 0.010000000000000005,
+      "edf": 19.765721483067637,
+      "max_abs_penalized_score": 1.6616041875749943e-11,
+      "results": {
+        "rust": {
+          "label": "Rust cubic spans",
+          "runs_ns": [
+            461208,
+            464083,
+            463917,
+            466958,
+            464583,
+            464125,
+            463750,
+            472500,
+            469791
+          ],
+          "median_ms": 0.464125,
+          "sha256": "43c2f8701d53794f11f824349e4610b8bfcb7d6852c11c3542a2a3854039f8f1",
+          "max_abs_error": 9.094947017729282e-13,
+          "rust_speedup": 1.0,
+          "max_abs_diff_vs_rust": 0.0
+        },
+        "clang": {
+          "label": "Clang cubic spans",
+          "runs_ns": [
+            596750,
+            595709,
+            595291,
+            581000,
+            568416,
+            571208,
+            570667,
+            567542,
+            567500
+          ],
+          "median_ms": 0.571208,
+          "sha256": "43c2f8701d53794f11f824349e4610b8bfcb7d6852c11c3542a2a3854039f8f1",
+          "max_abs_error": 9.094947017729282e-13,
+          "rust_speedup": 1.230720172367358,
+          "max_abs_diff_vs_rust": 0.0
+        },
+        "numpy": {
+          "label": "NumPy dense matmul",
+          "runs_ns": [
+            12036042,
+            12102084,
+            12061000,
+            12091042,
+            12004250,
+            11952625,
+            11984583,
+            12059583,
+            12011125
+          ],
+          "median_ms": 12.036042,
+          "sha256": "8cba17e41438ba390d4846949fbe23a34e441bfab0168fb0b33c3ae8df00d56c",
+          "max_abs_error": 2.6147972675971687e-12,
+          "rust_speedup": 25.932759493670886,
+          "max_abs_diff_vs_rust": 2.5011104298755527e-12
+        },
+        "dsyrk": {
+          "label": "SciPy dense DSYRK",
+          "runs_ns": [
+            9785167,
+            9778916,
+            9820417,
+            9768667,
+            9790125,
+            9817625,
+            9748500,
+            9785125,
+            9754750
+          ],
+          "median_ms": 9.785125,
+          "sha256": "8cba17e41438ba390d4846949fbe23a34e441bfab0168fb0b33c3ae8df00d56c",
+          "max_abs_error": 2.6147972675971687e-12,
+          "rust_speedup": 21.08295179100458,
+          "max_abs_diff_vs_rust": 2.5011104298755527e-12
+        },
+        "scipy": {
+          "label": "SciPy sparse CSR",
+          "runs_ns": [
+            11505875,
+            11471125,
+            11339250,
+            11436250,
+            11359917,
+            11377209,
+            11384542,
+            11342250,
+            11351334
+          ],
+          "median_ms": 11.377209,
+          "sha256": "3d579e30b406ff7f9fdeba79c55012be58a895219bd711e0deee0d546cba173c",
+          "max_abs_error": 2.6147972675971687e-12,
+          "rust_speedup": 24.513243199569082,
+          "max_abs_diff_vs_rust": 2.5011104298755527e-12
+        },
+        "bincount": {
+          "label": "NumPy cubic spans",
+          "runs_ns": [
+            8603583,
+            8604375,
+            8584166,
+            8598167,
+            8562250,
+            8558292,
+            8567334,
+            8612875,
+            8576542
+          ],
+          "median_ms": 8.584166,
+          "sha256": "5a60d4bceabbf56a17a1e312146493605fb1a293bc6d949769bb68b0204eeed7",
+          "max_abs_error": 9.094947017729282e-13,
+          "rust_speedup": 18.4953751683275,
+          "max_abs_diff_vs_rust": 3.410605131648481e-13
+        }
+      },
+      "max_pairwise_abs_diff": 2.5011104298755527e-12,
+      "oracle_sha256": "1ec015ba3585c09eb3439d985561c93a06015b58095ad283d29af0392fce3fff",
+      "fixture_sha256": "3f6d70849ada15607392fc03cd8e22b658ae86e1ac66ab194b3e2ca5fe7142c7",
+      "c_flags": "-O3 -mcpu=native -std=c11"
+    }
+  ]
+}

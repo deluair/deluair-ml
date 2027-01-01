@@ -1,0 +1,259 @@
+{
+  "utc": "2026-12-31T06:46:47.253532+00:00",
+  "host": {
+    "os": "macOS-27.3.1-arm64-arm-64bit",
+    "arch": "arm64",
+    "cpu": "Apple M5 Max",
+    "logical_cpus": 18,
+    "memory_bytes": 38654705664
+  },
+  "versions": {
+    "rust": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+    "python": "3.12.14",
+    "numpy": "2.6.0",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.10.0",
+    "r": "Rscript absent from PATH"
+  },
+  "rustflags": "-C target-cpu=native",
+  "clang_flags": "-O3 -mcpu=native -ffp-contract=off -pthread -Wall -Wextra -Werror",
+  "profile": {
+    "opt-level": 3,
+    "lto": "fat",
+    "codegen-units": 1
+  },
+  "input_sha256": {
+    "data/ff49_daily_2000_2026.csv.gz": "7669d89f280866be3adf11494b3d513ef830010a17d441eb26cf6433fa458817",
+    "data/sipp1991_401k.csv": "d4d4a8a4a06f7ebf89b9b9b96139ef0c2ca31178be728770d6c747f8dc8f51c4",
+    "benchmarks/realgdp.txt": "825e3fb803877abfa465bbd6d534ac60c73b34284f225b9fef2ccf220d0c4d90",
+    "uncompressed_panel": "b33bf9a4eca813beae2462d85c132370d05588fb1cd495fec8c0e0e8a5021951"
+  },
+  "kernel": "ACI zero forecast, chronological per industry, industry-major f64",
+  "dates": 6748,
+  "series": 49,
+  "returns": 330652,
+  "window": 252,
+  "alpha": 0.125,
+  "step": 0.00390625,
+  "warmups": 2,
+  "repetitions": 9,
+  "first_holdout_date": 20010102,
+  "intervals": 318304,
+  "covered": 278380,
+  "coverage": 0.8745727354981402,
+  "mean_width": 0.046223181612546495,
+  "reference": "numpy",
+  "engines": {
+    "numpy": {
+      "runs_ns": [
+        951700334,
+        977789708,
+        992983333,
+        946420708,
+        947899083,
+        909765125,
+        910361291,
+        908790792,
+        1005362667
+      ],
+      "median_ms": 947.899083,
+      "max_abs_error": 0.0,
+      "endpoint_sha256_native_f64": "72ed29edf16e8caeb0bc74a0a9ceebbb7c4f95f8ea897eaa895a578bd223fbd1",
+      "sum_widths": 14713.0236,
+      "time_over_rust_1": 88.18041577957462,
+      "time_over_rust_4": 299.5060098740077
+    },
+    "python_bisect": {
+      "runs_ns": [
+        101277583,
+        102038791,
+        100393666,
+        99436125,
+        99250459,
+        99460958,
+        101194458,
+        100137583,
+        99360583
+      ],
+      "median_ms": 100.137583,
+      "max_abs_error": 0.0,
+      "endpoint_sha256_native_f64": "72ed29edf16e8caeb0bc74a0a9ceebbb7c4f95f8ea897eaa895a578bd223fbd1",
+      "sum_widths": 14713.0236,
+      "time_over_rust_1": 9.315520884517685,
+      "time_over_rust_4": 31.640296378213993
+    },
+    "clang_1": {
+      "runs_ns": [
+        20781000,
+        21460000,
+        21486000,
+        20267000,
+        20125000,
+        20111000,
+        20074000,
+        20081000,
+        20040000
+      ],
+      "median_ms": 20.125,
+      "max_abs_error": 0.0,
+      "endpoint_sha256_native_f64": "72ed29edf16e8caeb0bc74a0a9ceebbb7c4f95f8ea897eaa895a578bd223fbd1",
+      "sum_widths": 14713.0236,
+      "time_over_rust_1": 1.8721727865243003,
+      "time_over_rust_4": 6.358860934476086
+    },
+    "rust_1": {
+      "runs_ns": [
+        10738708,
+        10702875,
+        10753958,
+        10766041,
+        10753750,
+        10749542,
+        10739833,
+        10675666,
+        10750000
+      ],
+      "median_ms": 10.749542,
+      "max_abs_error": 0.0,
+      "endpoint_sha256_native_f64": "72ed29edf16e8caeb0bc74a0a9ceebbb7c4f95f8ea897eaa895a578bd223fbd1",
+      "sum_widths": 14713.0236,
+      "time_over_rust_1": 1.0,
+      "time_over_rust_4": 3.396513922350804
+    },
+    "clang_4": {
+      "runs_ns": [
+        5767000,
+        5779000,
+        5761000,
+        5756000,
+        5769000,
+        5756000,
+        5751000,
+        5762000,
+        5753000
+      ],
+      "median_ms": 5.761,
+      "max_abs_error": 0.0,
+      "endpoint_sha256_native_f64": "72ed29edf16e8caeb0bc74a0a9ceebbb7c4f95f8ea897eaa895a578bd223fbd1",
+      "sum_widths": 14713.0236,
+      "time_over_rust_1": 0.5359298098467823,
+      "time_over_rust_4": 1.820293060547415
+    },
+    "rust_4": {
+      "runs_ns": [
+        3132000,
+        3164875,
+        3153708,
+        3167417,
+        3168375,
+        3178791,
+        3166041,
+        3147833,
+        3162541
+      ],
+      "median_ms": 3.164875,
+      "max_abs_error": 0.0,
+      "endpoint_sha256_native_f64": "72ed29edf16e8caeb0bc74a0a9ceebbb7c4f95f8ea897eaa895a578bd223fbd1",
+      "sum_widths": 14713.0236,
+      "time_over_rust_1": 0.29441952038514757,
+      "time_over_rust_4": 1.0
+    }
+  },
+  "sipp": {
+    "cqr": {
+      "correction": 0.6675446090463026,
+      "covered": 2166,
+      "coverage": 0.8968944099378882,
+      "mean_width": 81.22961152186976,
+      "max_abs_error": 0.0
+    },
+    "seed": 2021,
+    "units": "USD thousands",
+    "test_source_row_one_based": 5617,
+    "ols": {
+      "alpha": 0.1,
+      "calibration": 2500,
+      "coefficients": [
+        -80.25787348862437,
+        1.1862818255701362,
+        3.098477176817458,
+        -1.9193001197190347,
+        12.883019820873754,
+        16.27041531941108
+      ],
+      "dropped": 0,
+      "features": [
+        "age",
+        "educ",
+        "fsize",
+        "marr",
+        "e401"
+      ],
+      "holdout": 2415,
+      "max_leverage": 0.012582862934005408,
+      "outcome": "assets",
+      "radius": 43.62025188090337,
+      "rank": 6,
+      "se_method": "hc3",
+      "split": {
+        "coverage": 0.8919254658385093,
+        "covered": 2154,
+        "first_interval": [
+          -23.36987522125567,
+          63.87062854055107
+        ],
+        "mean_width": 87.24050376180307
+      },
+      "standard_errors": [
+        6.8303342335023345,
+        0.09610354164058149,
+        0.3270866681612255,
+        0.5839921440561379,
+        1.9354054009749408,
+        1.9210834764226028
+      ],
+      "train": 5000
+    },
+    "absolute_errors": {
+      "coefficients": 1.1795009413617663e-12,
+      "max_leverage": 3.122502256758253e-17,
+      "split_radius": 1.3429257705865894e-12,
+      "split_mean_width": 9.805489753489383e-13,
+      "hc0": 1.2612133559741778e-13,
+      "hc1": 1.2878587085651816e-13,
+      "hc2": 1.2967404927621828e-13,
+      "hc3": 1.3589129821411916e-13,
+      "hac:4": 5.240252676230739e-14,
+      "crv1:age": 6.892264536872972e-13,
+      "crv2:age": 4.973799150320701e-14,
+      "crv3:age": 4.973799150320701e-14,
+      "aliased_radius": 1.2718714970105793e-12,
+      "jackknife_plus": 1.7053025658242404e-13,
+      "minmax": 1.3500311979441904e-13
+    },
+    "bootstrap_se_99": [
+      6.672999706249218,
+      0.09554504128509332,
+      0.3147873184699601,
+      0.5481436730627978,
+      1.9309576590635236,
+      1.816085173225993
+    ],
+    "observed_ite": {
+      "factual_e401": 0,
+      "opposite_arm_calibration": 954,
+      "bounds_by_gamma": {
+        "1": [
+          -15.10652724225862,
+          104.09931671584084
+        ],
+        "2": [
+          -66.85268916990445,
+          155.8454786434867
+        ]
+      }
+    }
+  }
+}

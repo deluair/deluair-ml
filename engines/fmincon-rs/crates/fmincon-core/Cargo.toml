@@ -1,0 +1,10 @@
+[package]
+name="fmincon-core"
+version="0.1.0"
+edition="2021"
+license="MIT"
+[lib]
+crate-type=["rlib","cdylib"]
+
+[dependencies]
+nalgebra = { version = "0.34", default-features = false, features = ["std"] }

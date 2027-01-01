@@ -1,0 +1,14 @@
+.status
+.prompt.txt
+.runner.sh
+.run.log
+.events.jsonl
+.last.md
+*.DONE
+target/
+__pycache__/
+.venv/
+.ruff_cache/
+
+*.log
+*.dta

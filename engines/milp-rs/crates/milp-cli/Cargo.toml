@@ -1,0 +1,27 @@
+[package]
+name = "milp-cli"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/deluair/milp-rs"
+
+[dependencies]
+milp-core = { path = "../milp-core" }
+
+[[bin]]
+name = "milp"
+path = "src/main.rs"
+
+[[bin]]
+name = "solve-bench"
+path = "../../benchmarks/solve.rs"
+
+[dependencies.csv]
+version = "1.4"
+
+[dependencies.flate2]
+version = "1"
+
+[dependencies.serde_json]
+version = "1"
+features = ["float_roundtrip"]
